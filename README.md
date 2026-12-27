@@ -11,6 +11,7 @@ Find out with one line of Swift if your app runs on a jailbroken iPhone or iPad.
 
 ```swift
 import IsJailBroken
+import UIKit
 
 if UIDevice.current.isJailBroken {
     // for example: ask for the password again
@@ -40,7 +41,7 @@ targets: [
 ]
 ```
 
-You can also copy [this one file](Sources/IsJailBroken/UIDevice+JailBroken.swift) into your project. Then you don't need the `import`.
+You can also copy [this one file](Sources/IsJailBroken/UIDevice+JailBroken.swift) into your project. Then leave out `import IsJailBroken`.
 
 ## See what was found
 
@@ -67,7 +68,8 @@ let signs = UIDevice.current.jailBreakSigns.filter { $0.kind != .library }
 
 ## What it cannot do
 
-- **It cannot find every jailbreak.** Tools such as [Shadow](https://github.com/jjolano/shadow) and [RootHide](https://github.com/roothide/Dopamine-roothide), and the option "Hide Jailbreak" in Dopamine, hide a jailbreak from apps. No check inside an app is safe from them, so use the answer as a hint. For logins and payments, your server can also check with [App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity) that a request comes from your real app.
+- **It cannot find every jailbreak.** Tools such as [Shadow](https://github.com/jjolano/shadow) and [RootHide](https://github.com/roothide/Dopamine-roothide), and the option "Hide Jailbreak" in Dopamine, hide a jailbreak from apps. No check inside an app is safe from them, so use the answer as a hint.
+- **It is not supported by Apple.** Its engineers [advise against such checks](https://developer.apple.com/forums/thread/66363), because they can break with a new version of iOS. For logins and payments, your server can also check with [App Attest](https://developer.apple.com/documentation/devicecheck/establishing-your-app-s-integrity) that a request comes from your real app.
 - **It can find an old jailbreak.** Some files can stay on the iPhone after an iOS update. They are gone after you restore it with a computer.
 - **In the simulator and on a Mac, the answer is always `false`.** A normal Mac has files such as `/bin/bash`, too.
 
